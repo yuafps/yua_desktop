@@ -14,6 +14,8 @@ select {
 }
 
 :root {
+    --profile-name-color: #707070;
+    --keyboard-name-color: #40E0D0;
     --w7-font: 9pt "Segoe UI", "Noto Sans", sans-serif;
     --aero-blur: 8px;
     --aero-saturate: 180%;
@@ -38,9 +40,7 @@ body {
 #desktop-area {
     position: fixed;
     inset: 0;
-    background: url('../images/img0.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
+    background: url('../images/checkerboard-hallway.jpg') center / cover no-repeat;
 }
 
 #desktop-icons {
@@ -298,20 +298,29 @@ body {
 }
 
 .tb-btn {
+    --w7-el-bd: rgba(25, 42, 56, .8);
+    --w7-el-bd-h: var(--w7-el-bd);
+    --w7-el-bd-a: var(--w7-el-bd);
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 100%;
     padding: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.04) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.514) !important;
-    box-shadow: rgba(0, 0, 0, 0.466) 0px 0px 1px 1px;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--w7-el-bd);
+    background: linear-gradient(155deg, #ffffff29, transparent 55%), #ffffff0d;
+    box-shadow: inset 0 0 0 1px #ffffff73;
     cursor: pointer;
     flex-shrink: 0;
     min-height: unset;
     min-width: unset;
-    outline: none;
+}
+
+.tb-btn::before,
+.tb-btn::after {
+    content: none;
 }
 
 .tb-btn img {
@@ -320,28 +329,36 @@ body {
 }
 
 .tb-btn:hover {
-    border-color: rgba(180, 230, 255, 0.45) !important;
-}
-
-.tb-btn:hover::before {
-    opacity: 1 !important;
+    background-color: #c7ecff3d;
 }
 
 .tb-btn.active {
-    border-color: #7ad6f8 !important;
-    box-shadow: 0 0 11px 4px #29d0ff, 0 0 3px 1px #29d0ff, var(--w7-el-sd);
+    background: radial-gradient(ellipse at 50% 110%, #b5eaffad, transparent 65%), #93c9ec40;
+    box-shadow: inset 0 0 0 1px #daf2ffba;
 }
 
-.tb-btn:focus {
-    outline: none;
+.tb-btn.attention {
+    --w7-el-bd: #73551f;
+    background: radial-gradient(ellipse at 50% 100%, #ffd66159, transparent 70%),
+        linear-gradient(145deg, #fff3c52e, transparent 55%), rgba(200, 147, 36, .78);
+    box-shadow: inset 0 0 0 1px #ffe5a3, inset 0 -2px 3px #91611966;
 }
 
-.tb-btn.active::after {
-    opacity: 0 !important;
+@media (prefers-reduced-motion: no-preference) {
+    .tb-btn.attention {
+        animation: taskbar-attention 1.2s ease-in-out 3;
+    }
 }
 
-.tb-btn.active::before {
-    opacity: 1 !important;
+@keyframes taskbar-attention {
+    50% {
+        background-color: rgba(251, 184, 51, .94);
+    }
+}
+
+.tb-btn:focus-visible {
+    outline: 1px dotted white;
+    outline-offset: -4px;
 }
 
 .taskbar-tray {
@@ -735,7 +752,8 @@ body {
 }
 
 .bio-name span {
-    color: #ff69b4;
+    color: var(--profile-name-color);
+    text-shadow: 0 0 1px currentColor, 0 0 4px #b8b8b8, 0 0 8px #dedede;
 }
 
 .bio-pronouns {
@@ -1047,7 +1065,8 @@ body {
 
 .gear-spec-title {
     font-weight: 700;
-    color: #ff69b4;
+    color: var(--keyboard-name-color);
+    text-shadow: 0 1px 1px #145953;
     margin-bottom: 6px;
 }
 
@@ -1144,34 +1163,4 @@ body {
     display: flex;
     justify-content: flex-end;
     margin-top: auto;
-}
-
-.tb-btn.attention {
-    position: relative;
-    overflow: hidden;
-    border-color: rgba(255, 185, 54, 0.9) !important;
-    background: linear-gradient(135deg, rgba(255, 238, 171, 0.72) 0%, rgba(255, 179, 55, 0.48) 50%, rgba(226, 120, 0, 0.34) 100%);
-    background-size: 220% 220%;
-    background-position: 0% 0%;
-    box-shadow: rgba(0, 0, 0, 0.466) 0px 0px 1px 1px, inset 0 1px 0 rgba(255,255,255,.42), 0 0 10px rgba(255, 145, 0, 0.25);
-    animation: taskbarBreath 1.4s ease-in-out infinite alternate;
-}
-
-.tb-btn.attention:hover {
-    border-color: rgba(255, 216, 122, 1) !important;
-}
-
-@keyframes taskbarBreath {
-    from {
-        border-color: rgba(255, 173, 43, 0.78);
-        background-position: 0% 0%;
-        box-shadow: rgba(0, 0, 0, 0.466) 0px 0px 1px 1px, inset 0 1px 0 rgba(255,255,255,.28), 0 0 6px rgba(255, 145, 0, 0.16);
-        filter: brightness(1);
-    }
-    to {
-        border-color: rgba(255, 225, 142, 1);
-        background-position: 100% 100%;
-        box-shadow: rgba(0, 0, 0, 0.466) 0px 0px 1px 1px, inset 0 1px 0 rgba(255,255,255,.55), 0 0 16px rgba(255, 145, 0, 0.34);
-        filter: brightness(1.07);
-    }
 }

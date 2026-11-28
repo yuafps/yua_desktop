@@ -205,7 +205,7 @@ function mkWindow(cfg) {
 function buildAbout() {
   const p = CONFIG.profile;
   const body = mkEl('div', { class: 'window-body has-space bio-body' });
-  const avatar = mkEl('div', { class: 'pixel-avatar' }, [mkEl('img', { src: 'images/yua-avatar.png', alt: 'Yua profile picture', class: 'avatar-image' })]);
+  const avatar = mkEl('div', { class: 'pixel-avatar' }, [mkEl('img', { src: 'images/f430a567be46af1de22ea1659fc737d2.png', alt: 'Yua profile picture', class: 'avatar-image' })]);
   const name = mkEl('div', { class: 'bio-name' }, ['hello im ', mkEl('span', {}, [p.name])]);
   const pronouns = mkEl('div', { class: 'bio-pronouns' }, [p.pronouns]);
   const linkGrid = mkEl('div', { class: 'social-btn-grid' });
