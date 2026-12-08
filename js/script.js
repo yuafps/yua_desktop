@@ -313,15 +313,16 @@ function buildPlayer() {
   const video = mkEl('video', {
     id: 'profile-video',
     class: 'profile-video',
-    src: 'images/profile-video.mp4',
     preload: 'metadata',
     playsinline: '',
     muted: '',
     autoplay: '',
-  });
+  }, [
+    mkEl('source', { src: 'images/profile-video.mp4', type: 'video/mp4; codecs="avc1.640020, mp4a.40.2"' }),
+    mkEl('source', { src: 'images/profile-video.webm', type: 'video/webm; codecs="vp9, opus"' }),
+  ]);
   video.muted = true;
   video.volume = 0;
-  video.autoplay = true;
 
   const playBtn = mkEl('button', { id: 'mp-play' }, ['Play']);
   const rewatchBtn = mkEl('button', { id: 'mp-rewatch', style: { display: 'none' } }, ['Rewatch']);
@@ -348,25 +349,23 @@ function buildPlayer() {
     time.textContent = `${fmt(video.currentTime)} / ${fmt(duration)}`;
   };
 
-  const tryAutoplay = async () => {
-    try {
-      await video.play();
-    } catch { }
-  };
+  const playVideo = () => video.play().catch(error => {
+    if (error.name !== 'AbortError') time.textContent = 'Playback unavailable';
+  });
 
-  playBtn.addEventListener('click', async () => {
+  playBtn.addEventListener('click', () => {
     if (video.paused) {
-      try { await video.play(); } catch { }
+      playVideo();
     } else {
       video.pause();
     }
   });
 
-  rewatchBtn.addEventListener('click', async () => {
+  rewatchBtn.addEventListener('click', () => {
     video.currentTime = 0;
     rewatchBtn.style.display = 'none';
     syncTime();
-    try { await video.play(); } catch { }
+    playVideo();
   });
 
   vol.addEventListener('input', () => {
@@ -383,18 +382,12 @@ function buildPlayer() {
     rewatchBtn.style.display = 'none';
   });
   video.addEventListener('pause', () => { playBtn.textContent = 'Play'; });
-  video.addEventListener('loadedmetadata', () => {
-    syncTime();
-    tryAutoplay();
-  });
-  video.addEventListener('canplay', tryAutoplay);
+  video.addEventListener('loadedmetadata', syncTime);
   video.addEventListener('timeupdate', syncTime);
   video.addEventListener('ended', () => {
     playBtn.textContent = 'Play';
     rewatchBtn.style.display = '';
   });
-
-  setTimeout(tryAutoplay, 0);
 
   return outer;
 }
